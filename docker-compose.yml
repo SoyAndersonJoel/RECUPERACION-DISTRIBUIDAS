@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  # Balanceador de carga Nginx
+  nginx:
+    image: nginx:alpine
+    container_name: load_balancer
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - web1
+      - web2
+      - web3
+    networks:
+      - webnet
+    restart: unless-stopped
+
+  # Servidor Web 1 - Peso 3 (más tráfico)
+  web1:
+    build: .
+    container_name: web_server_1
+    environment:
+      - SERVER_NAME=WEB-SERVER-01
+      - PORT=5000
+    networks:
+      - webnet
+    restart: unless-stopped
+
+  # Servidor Web 2 - Peso 2 (tráfico medio)
+  web2:
+    build: .
+    container_name: web_server_2
+    environment:
+      - SERVER_NAME=WEB-SERVER-02
+      - PORT=5000
+    networks:
+      - webnet
+    restart: unless-stopped
+
+  # Servidor Web 3 - Peso 1 (menos tráfico)
+  web3:
+    build: .
+    container_name: web_server_3
+    environment:
+      - SERVER_NAME=WEB-SERVER-03
+      - PORT=5000
+    networks:
+      - webnet
+    restart: unless-stopped
+
+networks:
+  webnet:
+    driver: bridge
