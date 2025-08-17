@@ -5,7 +5,7 @@
 Un proyecto simple que muestra cómo funciona un balanceador de carga.
 
 ## 📺 Video
-🎥 **[Ver en YouTube](AQUI_VA_TU_ENLACE)**
+🎥 **[Ver en YouTube](https://youtu.be/iSckc3ji9SE)**
 
 ## ¿Qué hace?
 Distribuye peticiones web entre 3 servidores:
